@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>راهنمای منطق نشانه‌های دیداری صفحه‌های سوره‌ها</title>
+<style>
+/* ================= قلم‌های اصلی پروژه ================= */
+@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url('fonts/KFGQPC Uthman Taha Naskh Regular.ttf') format('truetype')}
+@font-face{font-family:'Wingdings';src:url('fonts/Wingdings.ttf') format('truetype')}
+@font-face{font-family:'Wingdings 2';src:url('fonts/Wingdings 2.ttf') format('truetype')}
+@font-face{font-family:'Wingdings 3';src:url('fonts/Wingdings 3.ttf') format('truetype')}
+@font-face{font-family:'Symbol';src:url('fonts/Symbol.ttf') format('truetype')}
+@font-face{font-family:'Webdings';src:url('fonts/Webdings.ttf') format('truetype')}
+@font-face{font-family:'Courier New';src:url('fonts/Courier New.ttf') format('truetype')}
+
+:root{--ink:#24221e;--muted:#6f675c;--paper:#fffdf9;--page:#efece4;--line:#dcd5c7;--accent:#6f5731}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:2;font-size:16px}
+.wrap{width:min(1020px,calc(100% - 32px));margin:32px auto 64px;padding:clamp(22px,4vw,46px);background:var(--paper);border:1px solid var(--line);border-radius:14px}
+header{padding-bottom:16px;border-bottom:2px solid var(--accent)}
+h1{margin:0 0 8px;font-size:1.5rem;line-height:1.7}
+.lead{margin:0;color:var(--muted);font-size:.93rem}
+h2{margin:36px 0 6px;padding-bottom:6px;font-size:1.14rem;color:#3f3116;border-bottom:1px solid var(--line)}
+h3{margin:18px 0 0;font-size:1rem;font-weight:bold}
+h3+p{margin:1px 0 0}
+p{margin:1px 0 0}
+.tag{display:inline-block;margin-inline-start:6px;padding:0 8px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#5c4f38;font-size:.72rem;vertical-align:middle;white-space:nowrap}
+.tag.soft{background:#eef4ea;border-color:#c9dcc0;color:#3c6032}
+.tag.need{background:#fbf0e3;border-color:#e4cdae;color:#7d5a26}
+.tag.err{background:#fbe9e7;border-color:#e6bcb4;color:#8a3524}
+.pending{background:#f7f2e6;border:1px solid var(--line);border-radius:10px;padding:6px 18px 18px}
+.why{color:var(--muted);font-size:.86rem;margin-top:3px}
+ol.qs{margin:6px 0 0;padding-inline-start:24px}
+ol.qs li{margin:7px 0}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+
+/* ================= نمونه‌ها با اندازه‌های واقعی صفحه‌ها ================= */
+.ex{margin:6px 0 0;padding:10px 14px 12px;background:#f7f3ea;border-right:3px solid var(--line);border-radius:0 8px 8px 0}
+.lbl{display:block;color:var(--muted);font-size:.76rem;margin-bottom:2px}
+/* متن: قلم و اندازهٔ عینِ صفحه‌های سوره (4.5mm / line-height 240%) */
+.quran{font-family:'KFGQPC Uthman Taha Naskh';font-size:4.5mm;line-height:240%;unicode-bidi:isolate;color:#1c1a17}
+sup{font-family:'KFGQPC Uthman Taha Naskh';font-size:3.0mm;color:#4a4030;vertical-align:super}
+
+/* -------- زیرخط‌ها و کادرها: نقل‌حرفی از Style_CSS -------- */
+.boxed{border:1px solid rgb(150,150,150);padding:1px 0.529166mm}
+.boxed-gray{border:1px solid rgb(200,200,200);padding:1px 0.529166mm}
+.boxed-red{border:1px solid rgb(255,220,220);padding:1px 0.529166mm}
+.boxed-green{border:1px solid rgb(210,230,210);padding:1px 0.529166mm}
+.boxed-dashed{border:1px dashed rgb(150,150,150);padding:2px 0.264583mm}
+.boxed-dotted{border:1px dotted rgb(150,150,150);padding:1px 0.529166mm}
+.boxed.underline-three{border-bottom:1px dashed rgb(100,100,100);border-left:0;border-right:1px dashed rgb(100,100,100);border-top:1px dashed rgb(100,100,100);padding:0}
+.boxed.underline-notsure{border-bottom:0;border-left:1px dotted rgb(100,100,100);border-right:1px dotted rgb(100,100,100);border-top:0;padding:0 0.264583mm}
+.boxed.underline-black-1{border-bottom:1px solid rgb(100,100,100);border-left:0;border-right:0;border-top:0;padding:1px 0}
+.boxed.underline-black-2{border-bottom:1px solid rgb(180,180,180);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-black-3{border-bottom:1px solid rgb(220,220,220);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-black-far{border-bottom:1px solid rgb(150,150,150);border-left:0;border-right:0;border-top:0;padding:3px 0}
+.boxed.underline-black-far2{border-bottom:1px solid rgb(200,200,200);border-left:0;border-right:0;border-top:0;padding:6px 0}
+.boxed.underline-blackdashed{border-bottom:1px dashed rgb(100,100,100);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-blackdashed2{border-bottom:1px dashed rgb(200,200,200);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-blackdashed-far{border-bottom:1px dashed rgb(150,150,150);border-left:0;border-right:0;border-top:0;padding:3px 0}
+.boxed.underline-blackdotted{border-bottom:1px dotted rgb(100,100,100);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-blackdotted-far{border-bottom:1px dotted rgb(100,100,100);border-left:0;border-right:0;border-top:0;padding:3px 0}
+.boxed.underline-black-wavy{text-decoration:0.3mm underline rgb(180,180,180);text-decoration-style:wavy;text-underline-offset:2.5mm;border:0;padding:0}
+.boxed.underline-black-wavy-far{text-decoration:0.3mm underline rgb(180,180,180);text-decoration-style:wavy;text-underline-offset:3.0mm;border:0;padding:0}
+.boxed.underline-wavy{text-decoration:underline wavy rgb(150,150,150);text-underline-offset:9px;text-decoration-thickness:1px;border:0;padding:0}
+.boxed.underline-double{border-bottom:0.7mm double rgb(150,150,150);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-double-far{border-bottom:0.7mm double rgb(150,150,150);border-left:0;border-right:0;border-top:0;padding:1mm 0}
+.boxed.underline-zigzag{text-decoration:none;border:0;padding-bottom:6px;background-image:linear-gradient(-45deg,transparent 75%,rgb(150,150,150) 75%),linear-gradient(45deg,transparent 75%,rgb(150,150,150) 75%);background-size:8px 6px;background-position:0 100%;background-repeat:repeat-x}
+.boxed.underline-gradient{border-bottom:1px solid;border-image:linear-gradient(to left,black,white) 1;border-left:0;border-right:0;border-top:0}
+.boxed.underline-gradient-far{border-bottom:1px solid;border-image:linear-gradient(to left,black,white) 1;border-left:0;border-right:0;border-top:0;padding:3px 0}
+.boxed.underline-gradientrev{border-bottom:1px solid;border-image:linear-gradient(to right,black,white) 1;border-left:0;border-right:0;border-top:0}
+.boxed.underline-solidgreen{border-bottom:1px solid rgb(100,180,100);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-solidgreen-far{border-bottom:1px solid rgb(120,200,120);border-left:0;border-right:0;border-top:0;padding:3px 0}
+.boxed.underline-solidred{border-bottom:1px solid rgb(220,150,150);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-solidred-far{border-bottom:1px solid rgb(240,170,170);border-left:0;border-right:0;border-top:0;padding:3px 0}
+.boxed.underline-green{border-bottom:1px dashed rgb(190,210,190);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-red{border-bottom:1px dashed rgb(235,200,200);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-solidblue{border-bottom:1px solid rgb(70,70,220);border-left:0;border-right:0;border-top:0}
+.boxed.underline-solidblue-far{border-bottom:1px solid rgb(150,150,255);border-left:0;border-right:0;border-top:0;padding:3px 0}
+.boxed.underline-blue{border-bottom:1px dashed rgb(70,70,220);border-left:0;border-right:0;border-top:0;padding:0}
+.boxed.underline-blue-far{border-bottom:1px dashed rgb(70,70,220);border-left:0;border-right:0;border-top:0;padding:3px 0}
+.highlight1{color:rgb(70,175,70)}.highlight2{color:rgb(205,100,100)}.highlight3{color:rgb(0,150,255)}
+.highlight4{color:rgb(201,129,22)}.highlight5{color:rgb(175,120,35)}.highlight6{color:goldenrod}
+.highlight7{color:violet}.highlight8{color:sandybrown}.highlight9{color:rgb(5,145,5)}
+.highlight10{color:rgb(180,26,26)}.highlight11{color:rgb(162,192,212)}.highlight12{color:rgb(0,130,230)}
+.highlight13{color:rgb(50,50,255)}.highlight14{color:rgb(50,50,50);filter:blur(0.1mm)}
+.highlight15{color:rgb(150,150,150)}.highlight16{color:rgb(200,50,255)}
+.backhighlight1{text-shadow:0.529166mm 0.529166mm 1.058332mm rgba(0,0,0,0.5)}
+.dimmed{filter:invert(60%)}
+
+/* -------- گیومهٔ گفتار: همان عنصر speech با همان قواعد --------
+   اندازه یکسان و ثابت (8mm)؛ تفاوت 8mm/10mm در صفحه‌ها خطا است */
+speech{font-family:'KFGQPC Uthman Taha Naskh';font-size:8mm;display:inline;color:inherit;text-decoration:none;line-height:0}
+speech[open]::before{content:"«";position:relative;top:1.5mm}
+speech[close]::before{content:"»";position:relative;top:1.5mm}
+speech[underline]::before{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0mm}
+speech[green]::before{color:rgb(70,175,70)}
+speech[red]::before{color:rgb(205,100,100)}
+speech[blue]::before{color:rgb(70,70,220)}
+speech[gray]::before{color:rgb(150,150,150)}
+speech[black]::before{color:black}
+speech[lightblue]::before{color:rgb(150,150,255)}
+speech[mixed]::before{color:rgb(140,140,85)}
+
+/* -------- بولت‌ها: همان قلم و همان اندازه‌های صفحه‌ها -------- */
+.b{font-family:'Wingdings';font-size:3.0mm;line-height:240%}
+.b4{font-family:'Wingdings';font-size:4.0mm;line-height:240%}
+.b35{font-family:'Wingdings';font-size:3.5mm;line-height:240%}
+.bS{font-family:'Symbol';font-size:4.5mm;line-height:240%}
+.bW{font-family:'Webdings';font-size:4.0mm;line-height:240%}
+.bW3{font-family:'Wingdings 3';font-size:4.0mm;line-height:240%}
+.g{color:rgb(70,175,70)}.r{color:rgb(205,100,100)}
+
+/* -------- بلوک با خط عمودی و دو لنگهٔ الماسی، عین ساختار صفحه -------- */
+.blk{position:relative;display:inline-block;margin-right:10mm;padding:0 3mm}
+.blk>.vl{border-left:0.3mm solid black;height:100%;position:absolute;right:7.5mm;top:0}
+.blk>.dm{width:1.2mm;height:1.2mm;transform:rotate(45deg);position:absolute;background-color:black}
+.blk>.dm.t{top:0;right:7.0mm}
+.blk>.dm.b2{bottom:0;right:7.0mm}
+.blk.l2{margin-right:13mm}
+.blk.l2>.vl{border-left-color:rgb(150,150,150);right:10.5mm}
+.blk.l2>.dm{background-color:rgb(150,150,150)}
+.blk.l2>.dm.t{right:10.0mm}.blk.l2>.dm.b2{right:10.0mm}
+.blk.grn>.vl{border-left-color:rgb(70,175,70)}.blk.grn>.dm{background-color:rgb(70,175,70)}
+.blk.red>.vl{border-left-color:rgb(205,100,100)}.blk.red>.dm{background-color:rgb(205,100,100)}
+.blk.dash>.vl{border-left-style:dashed}
+.blk.dot>.vl{border-left-style:dotted;border-left-width:0.3mm;border-left-color:rgb(220,220,220)}
+.blk.nodia>.dm{display:none}
+
+/* -------- تورفتگی ۱٫۵ سانت گفتارِ میانهٔ جمله -------- */
+.sp15{margin-right:15mm}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>راهنمای منطق نشانه‌های دیداری صفحه‌های سوره‌ها</h1>
+  <p class="lead">معنا و کاربرد هر نشانه، آن‌طور که در توضیحات پروژه بیان شده است. هر نمونه با همان عنصر، همان کلاس و همان اندازهٔ میلی‌متریِ صفحهٔ اصلی ساخته شده تا قلم و نحوهٔ نمایش عیناً حفظ شود.</p>
+</header>
+
+<h2>۰. پیش‌فرض‌ها</h2>
+
+<h3>منطق کلی</h3>
+<p>متن قرآن در شیوهٔ رایج رشته‌ای پیوسته از کلمات است و تقسیم آن میان سطرها و صفحات صرفاً تابع فضای فیزیکی است، نه محتوا. این نمایش با ابزارهای دیداریِ نوشته‌های امروزی — بخش‌بندی، تورفتگی، نشانه‌گذاری، بولت، زیرخط، رنگ، کادر و خطوط کناری — می‌کوشد ساختار کلی، گفت‌وگوها، فهرست‌ها، تقابل‌ها، تکرارها و ارتباط بخش‌ها را در همان نگاه نخست آشکار کند.</p>
+
+<h3>هیچ چیزی کم یا زیاد نشده است</h3>
+<p>هیچ متنی افزوده یا کم نشده و ترتیب واژه‌ها حفظ شده است؛ قرائت همان روش متعارف، راست‌به‌چپ و بالا‌به‌پایین است.</p>
+
+<h3>یکدست نبودن نمایش، عمدی است</h3>
+<p>ایده‌های تازه در مقاطع مختلف این سه سال شکل گرفت و هر ایده از همان مقطع به بعد به کار رفته است؛ پس بخش‌های زودتر انجام‌شده الزاماً از همهٔ نشانه‌ها بهره نمی‌برند.</p>
+
+<h3>هر نشانه‌ای معنای مستقل و ثابت ندارد <span class="tag">اصل مهم</span></h3>
+<p>تفاوت شکل، رنگ، اندازه، موقعیت یا فاصله <b>گاهی</b> نشانهٔ یک رابطهٔ متنی است و <b>گاهی</b> تنها برای آن‌که دو عنصر یا دو شخصیت با هم اشتباه گرفته نشوند. بدون شاهد، از تفاوت ظاهری معنای تازه نسازید.</p>
+
+<h3>سه چیز را تفکیک کنید <span class="tag">روش خواندن</span></h3>
+<p>الف) <b>معنای</b> نشانه ب) <b>شکل ظاهری</b> آن ج) <b>استفادهٔ تمایزی</b> — دو نشانه که فقط برای شبیه‌نبودن از هم فرق می‌کنند.</p>
+
+<h3>سطوح قطعیت</h3>
+<p><span class="tag">قطعی</span> بیان‌شده و در صفحات بی‌تناقض. <span class="tag soft">معمول</span> غالباً درست با مستثنا. <span class="tag need">نیازمند توضیح</span> دیده‌شده ولی بی‌معنا. <span class="tag err">خطای شناخته‌شده</span> ناهمگونی‌ای که طبق توضیح پروژه نباید باشد.</p>
+
+<h2>۱. تقسیم‌بندی متن با خطوط عمودی</h2>
+
+<h3>خط عمودی کنار یک بلوک مرتبط <span class="tag">قطعی</span></h3>
+<p>بخش‌هایی از متن که به هم ربط دارند (چند آیهٔ پشت سر هم و امثالهم)، خط عمودی کناری می‌گیرند.</p>
+<p class="ex"><span class="lbl">بقره ۸ تا ۲۰ — خط با دو لنگهٔ الماسی</span>
+<span class="quran"><span class="blk"><span class="vl"></span><span class="dm t"></span><span class="dm b2"></span>وَمِنَ النَّاسِ مَن يَقُولُ آمَنَّا بِاللّٰهِ وَبِالْيَوْمِ الْآخِرَةِ<sup>۸</sup></span></span></p>
+
+<h3>لانه‌ای‌شدن: بلوک‌های بزرگ‌تر، خطی در سمت راستِ خط‌ها <span class="tag">قطعی</span></h3>
+<p>اگر چند بلوکِ دارای خط خودشان مرتبط باشند، خط عمودی دیگری در سمت راست آن‌ها می‌آید؛ و برای بلوک‌های بزرگ‌تر، باز در سمت راست‌تر. این تا چهار سطح دیده می‌شود و هر سطح به لبهٔ بیرونی نزدیک‌تر می‌ایستد.</p>
+<p class="ex"><span class="lbl">بقره — سطح دوم (خاکستری) بیرونِ سطح اول (سیاه)</span>
+<span class="quran"><span class="blk l2"><span class="vl"></span><span class="dm t"></span><span class="dm b2"></span><span class="blk"><span class="vl"></span><span class="dm t"></span><span class="dm b2"></span>يُمِيتُونَ وَيُحْيُونَ وَإِلَيْهِ تُرْجَعُونَ</span></span></span></p>
+
+<h3>لنگه‌های الماسی: مرزِ بخش <span class="tag">قطعی</span></h3>
+<p>الماسِ ابتدا و انتهای خط، آغاز و پایان همان بخش را مشخص می‌کند؛ یعنی نشانگر محدودهٔ یک بلوک متنی است.</p>
+
+<h3>خط عمودی درون پهنای متن <span class="tag">قطعی</span></h3>
+<p>این خط تنها برای راحتی خواننده است: می‌گوید این قطعه، یک پاره حساب می‌شود.</p>
+<p class="ex"><span class="lbl">بقره ۱۰۴ — خط نقطه‌چین داخل متن، بدون لنگه</span>
+<span class="quran"><span class="blk dot nodia"><span class="vl"></span>وَلَا تَقُولُوا لِمَن يُقْتَلُ فِي سَبِيلِ اللّٰهِ أَمْوَاتٌ<sup>۱۰۴</sup></span></span></p>
+
+<h3>خط عمودی برای وصل کردن دو نقطهٔ دور از هم <span class="tag">قطعی</span></h3>
+<p>گاهی آیه‌ای در بالا به آیه‌ای در پایین وصل می‌شود؛ خط عمودی هر دو را می‌گیرد و ممکن است سمت چپ یا راست صفحه باشد.</p>
+
+<h3>خط عمودی رنگی، خط‌چین و نقطه‌چین <span class="tag soft">معمول</span></h3>
+<p class="ex"><span class="lbl">سبأ ۲۲ (سبز خط‌چین) و سبأ ۳۱ (قرمز خط‌چین)</span>
+<span class="quran"><span class="blk grn dash"><span class="vl"></span><span class="dm t"></span><span class="dm b2"></span>وَلَقَدْ آتَيْنَا دَاوُودَ مِنَّا فَضْلًا<sup>۲۲</sup></span>
+<span class="blk red dash"><span class="vl"></span><span class="dm t"></span><span class="dm b2"></span>وَلَقَدْ أَهْلَكْنَا الْقُرُونَ مِن حَوْلِكُم<sup>۳۱</sup></span></span></p>
+
+<h2>۲. فهرست‌ها و زیرخط‌ها</h2>
+
+<h3>زیرخط، نشانهٔ موارد یک فهرست <span class="tag">قطعی</span></h3>
+<p>مواردی که با «و» یا «یا» از هم جدا شده‌اند، زیرشان خط می‌کشیم.</p>
+
+<h3>سه سبک خط، سه نوع مورد <span class="tag">قطعی</span></h3>
+<p>مثبت و کارهای خوب: <b>پیوسته</b>. منفی: <b>نقطه‌چین</b>. نه مثبت و نه منفی — مثل زمین و آسمان — : <b>خط‌چین</b>. هر سه با شدت‌های مختلف خاکستری. (رنگ سبز و قرمز جای دیگری توضیح داده شده است؛ بخش ۴.)</p>
+<p class="ex"><span class="lbl">بقره ۱۷۸ — موارد خنثی با خط‌چین، و یک فهرست دیگر با خاکستری روشن‌تر</span>
+<span class="quran"><span class="boxed">كُتِبَ عَلَيْكُمُ</span> الْقِصَاصُ فِي الْقَتْلَى ۖ <span class="boxed underline-blackdashed">الْحُرُّ بِالْحُرِّ</span> وَ<span class="boxed underline-blackdashed">الْعَبْدُ بِالْعَبْدِ</span> وَ<span class="boxed underline-blackdashed">الْأُنثَىٰ بِالْأُنثَىٰ</span> ۚ فَ<span class="boxed underline-black-3">اتِّبَاعٌ بِالْمَعْرُوفِ</span> وَ<span class="boxed underline-black-3">أَدَاءٌ إِلَيْهِ بِإِحْسَانٍ</span><sup>۱۷۸</sup></span></p>
+<p class="ex"><span class="lbl">اعراف ۴۵ — نقطه‌چین برای موارد منفی</span>
+<span class="quran">الَّذِينَ <span class="boxed underline-blackdotted">يَصُدُّونَ عَن سَبِيلِ اللّٰهِ</span> وَ<span class="boxed underline-blackdotted">يَبْغُونَهَا عِوَجًا</span> وَ<span class="boxed underline-blackdotted">هُم بِالْآخِرَةِ كَافِرُونَ</span><sup>۴۵</sup></span></p>
+<p class="ex"><span class="lbl">زمر ۲۱ — خط‌چین برای موارد خنثی (آفرینش‌ها)</span>
+<span class="quran"><span class="boxed underline-blackdashed2">السَّمَاوَاتِ</span> وَ<span class="boxed underline-blackdashed2">الْأَرْضَ</span> وَ<span class="boxed underline-blackdashed2">الشَّمْسَ</span> وَ<span class="boxed underline-blackdashed2">الْقَمَرَ</span></span></p>
+
+<h3>هرچه مهم‌تر، پررنگ‌تر <span class="tag soft">معمول</span></h3>
+<p class="ex"><span class="lbl">بقره ۳ (تیره) در برابر بقره ۱۷۸ (روشن‌تر)</span>
+<span class="quran">الَّذِينَ <span class="boxed underline-black-1">يُؤْمِنُونَ بِالْغَيْبِ</span> — <span class="boxed underline-black-2">تَخْفِيفٌ مِّن رَّبِّكُمْ</span> — <span class="boxed underline-black-3">أَدَاءٌ إِلَيْهِ بِإِحْسَانٍ</span></span></p>
+
+<h3>خاکستری‌های متفاوت، یک ضرورت فنی <span class="tag">قطعی</span></h3>
+<p>چون فهرست‌ها ممکن است با فاصلهٔ کم از هم بیایند، از شدت‌های مختلف خاکستری استفاده می‌شود تا با هم قاطی نشوند.</p>
+
+<h3>زیرخط‌های تودرتو برای فهرست‌های تودرتو <span class="tag">قطعی</span></h3>
+<p class="ex"><span class="lbl">رعد ۷ — خط دولینهٔ بیرونی کل خانواده را می‌گیرد و خط دولینهٔ درونی فقط «يَقُولُ الَّذِينَ كَفَرُوا» را</span>
+<span class="quran"><span class="boxed underline-double-far">وَ<span class="boxed underline-double">يَقُولُ الَّذِينَ كَفَرُوا </span>لَوْلَا أُنزِلَ عَلَيْهِ <span class="highlight16">آيَةٌ</span> مِّن رَّبِّهِ</span><sup>۷</sup></span></p>
+
+<h3>عبارت طولانی: زیر کل عبارت <span class="tag">وابسته به شرایط</span></h3>
+<p class="ex"><span class="lbl">بقره ۲۲ — کل عبارت خط‌چین گرفته، نه فقط یک کلمه</span>
+<span class="quran">الَّذِي <span class="boxed underline-blackdashed-far">جَعَلَ لَكُمُ الْأَرْضَ فِرَاشًا</span></span></p>
+
+<h3>زیرخطِ محو شونده <span class="tag">قطعی</span></h3>
+<p>وقتی چند مورد با یک جمله یا یک فعل امری مشترک شروع می‌شوند، زیر همان بخش مشترک خطی کشیده می‌شود که به تدریج محو می‌گردد؛ یعنی «این یک مورد است، آن یک مورد است». اگر ابتدای موارد کلمات تکراری باشد هم همین خط زیر آن‌ها می‌آید.</p>
+<p class="ex"><span class="lbl">بقره ۴۳ — فعل‌های امر مشترک</span>
+<span class="quran"><span class="highlight12">وَ<span class="boxed underline-gradient">أَقِيمُوا</span> الصَّلَاةَ وَ<span class="boxed underline-gradient">آتُوا</span> الزَّكَاةَ</span> وَ<span class="boxed underline-gradient">ارْكَعُوا</span> مَعَ الرَّاكِعِينَ<sup>۴۳</sup></span></p>
+<p class="ex"><span class="lbl">طور ۳۶ — کلمهٔ تکراری «أَمْ» (۲۶ بار در این سوره)</span>
+<span class="quran"><span class="boxed underline-gradient">أَمْ </span>خَلَقُوا <span class="boxed underline-blackdashed2">السَّمَاوَاتِ</span> وَ<span class="boxed underline-blackdashed2">الْأَرْضَ</span></span></p>
+
+<h2>۳. خطوط ارتباطی: موج‌دار، زیگزاگ و دولینه</h2>
+
+<h3>هدف مشترک: آشکارکردن ارتباط یا تکرار <span class="tag">قطعی</span></h3>
+<p>گاهی زیر (یا بالای) عبارت‌های مرتبط با یکدیگر، یا عبارت‌های تکراری، خطوطی با شکل‌های مختلف می‌آید تا ارتباطشان آشکار شود.</p>
+<p class="ex"><span class="lbl">بقره ۱۳۴ و ۱۴۱ — یک عبارت، دو بار، با خط موج‌دار</span>
+<span class="quran"><span class="boxed underline-black-wavy-far">تِلْكَ أُمَّةٌ قَدْ خَلَتْ</span> ۖ لَهَا مَا كَسَبَتْ</span></p>
+<p class="ex"><span class="lbl">بقره ۲۸۲ — دو رابطهٔ متفاوت در یک آیه: صورت‌های «ک‌ت‌ب» با موج‌دار، صورت‌های «ش‌ه‌د» با زیگزاگ</span>
+<span class="quran">فَإِن لَّمْ يَكُونَا رَجُلَيْنِ فَرَجُلٌ وَ<span class="boxed underline-blackdashed">امْرَأَتَانِ</span> مِمَّن تَرْضَوْنَ مِنَ <span class="boxed underline-zigzag">الشُّهَدَاءِ</span> أَن تَضِلَّ إِحْدَاهُمَا</span></p>
+
+<h3>شکل‌های مختلف، لزوماً معنای مختلف نیست <span class="tag">اصل مهم</span></h3>
+<p>تفاوت شکل ممکن است فقط برای متمایز کردن چند رابطهٔ مختلف در یک بخش باشد. از خودِ موج‌دار، زیگزاگ یا دولینه بودن معنای مستقل نتیجه نگیرید.</p>
+
+<h3>«خط بالا» نشانهٔ مستقل نیست <span class="tag need">یادآوری</span></h3>
+<p>در هیچ صفحه‌ای عنصری که <b>فقط</b> خط بالا داشته باشد وجود ندارد؛ هر خط بالایی که دیده می‌شود بخشی از یک کادر است (کادر چهارطرفه یا سه‌ضلعی). پس بالا یا پایین بودن خط، کد جداگانه‌ای نیست.</p>
+<p class="ex"><span class="lbl">بقره ۲۳۱ — آنچه «خط بالا» به نظر می‌آید، کادر سه‌ضلعی است (یک سو باز)</span>
+<span class="quran"><span class="boxed underline-three">وَإِذَا طَلَّقْتُمُ النِّسَاءَ فَبَلَغْنَ أَجَلَهُنَّ</span></span></p>
+
+<h2>۴. نمایش موارد مثبت و منفی در برابر هم <span class="tag">قطعی</span></h2>
+
+<p>هرجا مورد مثبت و منفی با هم آمده باشد — مثلاً توصیفی از بهشت در برابر توصیفی از جهنم — خوب‌ها <b>سبز</b> و بدها <b>قرمز</b> نشان داده می‌شوند. این رنگ در سه قالب می‌آید: زیرخط، خودِ متن، و خط عمودی کناری. (اینجا تنها جای توضیح رنگ سبز و قرمز است؛ بخش ۲ فقط <i>سبک</i> خط را توضیح می‌دهد.)</p>
+<p class="ex"><span class="lbl">فاتحه ۷ — نعمت در برابر غضب</span>
+<span class="quran">صِرَاطَ الَّذِينَ أَنعَمْتَ <span class="boxed underline-black-1">عَلَيْهِمْ</span> غَيْرِ <span class="boxed underline-solidred">الْمَغْضُوبِ عَلَيْهِمْ</span> وَلَا <span class="boxed underline-solidred">الضَّالِّينَ</span></span></p>
+<p class="ex"><span class="lbl">سبأ ۲۱ — ایمان در برابر شک</span>
+<span class="quran"><span class="boxed underline-solidgreen">مَن يُؤْمِنُ بِالْآخِرَةِ</span> مِ<span class="boxed underline-solidred">مَّنْ هُوَ مِنْهَا فِي <span class="highlight8">شَكٍّ</span></span></span></p>
+<p class="ex"><span class="lbl">زمر ۹ — سبز خط‌چین در برابر قرمز خط‌چین</span>
+<span class="quran">أَفَمَن يَعْلَمُ أَنَّمَا أُنزِلَ إِلَيْكَ مِن رَّبِّكَ الْحَقُّ كَمَنْ هُوَ أَعْمَىٰ ۚ <span class="boxed underline-green">إِنَّمَا يَتَذَكَّرُ أُولُو الْأَلْبَابِ</span></span></p>
+
+<h2>۵. گفتار، گیومه و بولت شخصیت‌ها</h2>
+
+<h3>گیومهٔ باز و بسته دور عبارت گفته‌شده <span class="tag">قطعی</span></h3>
+<p>دور همان عبارتی که گفته شده یا باید گفته شود گیومه می‌گذاریم؛ رنگش متناسب با همان معناهاست.</p>
+<p class="ex"><span class="lbl">بقره ۱۱ — گفتارِ منفی با گیومهٔ قرمز</span>
+<span class="quran">قَالُوا <speech open red></speech>إِنَّمَا نَحْنُ مُصْلِحُونَ<speech close red></speech><sup>۱۱</sup></span></p>
+<p class="ex"><span class="lbl">بقره ۳۰ — سخن خدا با فرشتگان، گیومهٔ آبی</span>
+<span class="quran">وَإِذْ قَالَ رَبُّكَ لِلْمَلَائِكَةِ <speech open blue></speech>إِنِّي جَاعِلٌ فِي الْأَرْضِ خَلِيفَةً<speech close blue></speech><sup>۳۰</sup></span></p>
+
+<h3>بولت برای شخصیت‌های یک مکالمه <span class="tag">قطعی</span></h3>
+<p>برای هر شخصیت یک بولت متفاوت، تا خواننده بداند هر گوینده کیست و صداها با هم قاطی نشوند.</p>
+
+<h3>توپر برای مثبت، توخالی برای منفی، نیمه‌پُر برای مختلط <span class="tag soft">معمول</span></h3>
+<p class="ex"><span class="lbl">بقره ۱۱ و ۱۳ — بولت توخالی پیش از سخن منافقان</span>
+<span class="quran"><span class="b">o</span> <span> </span>قَالُوا <speech open red></speech>إِنَّمَا نَحْنُ مُصْلِحُونَ<speech close red></speech></span></p>
+<p class="ex"><span class="lbl">بقره ۳۰ — بولت توپُر (مربع) پیش از گفت‌وگوی فرشتگان</span>
+<span class="quran"><span class="b">n</span> <span> </span>وَإِذْ قَالَتِ الْمَلَائِكَةُ يَا مَرْيَمُ إِنَّ اللّٰهَ <span class="boxed underline-black-1">اصْطَفَاكِ</span></span></p>
+
+<h3>تمایز شخصیت بر تنوع معنا مقدم است <span class="tag">اصل مهم</span></h3>
+<p>بخشی از تنوع شکل‌ها فقط برای جلوگیری از اشتباه گرفتن دو شخصیت است — چه فرد، چه جمع. برای پیکان، ستاره، ضربدر و اشکال ترکیبی بدون شاهد معنای مستقل نسازید.</p>
+<p class="ex"><span class="lbl">یوسف ۴۱ — دو زندانی، دو بولت، بدون تقابل خوب/بد</span>
+<span class="quran"><span class="bW">/</span> <span> </span>أَمَّا أَحَدُكُمَا فَيَسْقِي رَبَّهُ خَمْرًا</span></p>
+
+<h3>هویت بولت در همان مکالمه مشخص می‌شود <span class="tag">قطعی</span></h3>
+<p>یک شکل مشخص در همهٔ سوره‌ها معرف یک شخصیت ثابت نیست؛ هویتش را در همان مکالمه بخوانید.</p>
+<p class="ex"><span class="lbl">اعراف ۴۴ — دو شکل مثلث برای دو گروه</span>
+<span class="quran"><span class="bW3">p</span> <span> </span><span class="boxed underline-solidgreen">وَنَادَىٰ أَصْحَابُ الْجَنَّةِ</span> <span class="bW3">s</span> <span> </span><span class="boxed underline-solidred">قَالُوا نَعَمْ</span></span></p>
+
+<h3>رنگ بولت نیز در همین چارچوب است <span class="tag soft">معمول</span></h3>
+<p>رنگ بولت را باید با همان شخصیت و سایر نشانه‌های همان بخش خواند؛ برای هر رنگ معنای مستقل و ثابت تعریف نکنید.</p>
+<p class="ex"><span class="lbl">نساء ۱۷ (سبز) و ۱۸ (قرمز)</span>
+<span class="quran"><span class="bS g">-</span> <span> </span>وَمِنَ النَّاسِ مَن يَقُولُ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً<span class="bS r">-</span> <span> </span>وَمِنَ النَّاسِ مَن يَسْتَهْزِئُ</span></p>
+
+<h3>گفتار ضمنی: زیرخط زیر گیومه <span class="tag">قطعی</span></h3>
+<p>جایی که مطلبی گفته شده ولی عبارت صریحی مثل «يقولون»، «قل» یا «يسألون» نیامده و از خودِ متن برداشت می‌شود، گیومه زیرخط با رنگ خودش می‌گیرد.</p>
+<p class="ex"><span class="lbl">أحقاف ۱۷ — گیومهٔ سیاهِ زیرخط‌دار، بدون فعل گفتن</span>
+<span class="quran"><speech open black underline></speech>وَيْلَكَ آمِنْ إِنَّ وَعْدَ اللّٰهِ حَقٌّ<speech close black underline></speech></span></p>
+<p class="ex"><span class="lbl">سبأ ۲۱ — خطاب به کوه‌ها و پرندگان، گیومهٔ آبی زیرخط‌دار</span>
+<span class="quran">وَلَقَدْ آتَيْنَا دَاوُودَ مِنَّا فَضْلًا ۖ <speech open blue underline></speech>يَا جِبَالُ أَوِّبِي مَعَهُ وَالطَّيْرَ<speech close blue underline></speech></span></p>
+
+<h3>گفتار ضمنی: زیرخط زیر بولت <span class="tag">قطعی</span></h3>
+<p>در همان حالت، اگر بولت هم داشته باشد، زیر بولت نیز خط می‌گذاریم — یعنی خودِ نشانه داخل همان زیرخط پیچیده می‌شود.</p>
+<p class="ex"><span class="lbl">بقره ۱۱ و ۳۴ — بولتِ مربع با خط زیر خودش</span>
+<span class="quran"><span class="b"><span class="boxed underline-black-1">n</span></span> <span> </span>وَإِذَا قِيلَ لَهُمْ <speech open green></speech>لَا تُفْسِدُوا فِي الْأَرْضِ<speech close green></speech></span>
+<span class="quran"><span class="b35"><span class="boxed underline-black-1">l</span></span> <span> </span>وَقُلْنَا يَا آدَمُ <span class="boxed underline-gradient">اسْكُنْ</span> أَنتَ وَزَوْجُكَ الْجَنَّةَ<sup>۳۵</sup></span></p>
+
+<h3>تورفتگی ۱٫۵ سانت گفتارِ میانهٔ جمله <span class="tag">قطعی</span></h3>
+<p>وقتی عبارت گفتار وسط جمله آمده و باید با پیش از خودش خوانده شود تا جمله کامل شود، آن بخش را ۱٫۵ سانت به چپ می‌آوریم؛ بولت سر جایش در سمت راست می‌ماند و پس از بسته شدن گیومه، متن از سطر بعد ادامه می‌یابد.</p>
+<p class="ex"><span class="lbl">لقمان ۲۱ — بولت در راست، گفتار با تورفتگی ۱۵ میلی‌متر</span>
+<span class="quran"><span class="b">n</span> وَإِذَا قِيلَ لَهُمُ <span class="sp15"><speech open red></speech>اتَّبِعُوا مَا أَنزَلَ اللّٰهُ<speech close red></speech></span> قَالُوا <speech open red></speech>بَلْ نَتَّبِعُ مَا وَجَدْنَا عَلَيْهِ آبَاءَنَا<speech close red></speech><sup>۲۱</sup></span></p>
+
+<h2>۶. برجسته‌سازی کلمات و عبارت‌ها</h2>
+
+<h3>هدف</h3>
+<p>یا محور موضوعی یک بند یک کلمه/عبارت خاص است، یا مفهومی که در جاهای مختلف یک سوره تکرار می‌شود و هر بار باید چشم را بگیرد.</p>
+
+<h3>برجسته‌سازی همیشه پررنگ‌تر کردن نیست <span class="tag">اصل مهم</span></h3>
+<p>گاهی تغییر ظاهر — حتی تار یا کم‌رنگ کردن — برای جلب توجه یا متمایز کردن یک بخش است.</p>
+
+<h3>روش‌ها، همه در یک خانواده <span class="tag">قطعی</span></h3>
+<p class="ex"><span class="lbl">رنگ متن — زمر ۹ و هود ۳</span>
+<span class="quran">إِنَّمَا يَتَذَكَّرُ <span class="highlight1">أُولُو الْأَلْبَابِ</span> — <span class="highlight12">اسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ</span></span></p>
+<p class="ex"><span class="lbl">سایه — بقره ۳۸ (عبارتی که در سراسر قرآن تکرار می‌شود)</span>
+<span class="quran"><span class="backhighlight1">لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ</span></span></p>
+<p class="ex"><span class="lbl">تار — فصلت ۱۹</span>
+<span class="quran">وَيَوْمَ يُحْشَرُ <span class="highlight14">أَعْدَاءُ اللّٰهِ</span> إِلَى النَّارِ</span></p>
+<p class="ex"><span class="lbl">کم‌رنگ/خاموش — بقره ۴۷ (گذرِ تکراری)</span>
+<span class="quran"><span class="dimmed">يَا بَنِي إِسْرَائِيلَ اذْكُرُوا نِعْمَتِيَ الَّتِي أَنْعَمْتُ عَلَيْكُمْ</span></span></p>
+<p class="ex"><span class="lbl">کادر کامل یا ناقص — زمر ۲۴، انعام ۱۸، صافات ۷۴</span>
+<span class="quran"><span class="boxed-dashed">يَوْمَ الْقِيَامَةِ</span> — <span class="boxed-gray">وَهُوَ الْقَاهِرُ فَوْقَ عِبَادِهِ</span> — إِلَّا <span class="boxed-green">عِبَادَ اللّٰهِ الْمُخْلَصِينَ</span></span></p>
+
+<h2>۷. کادر دوطرفهٔ عمودی: نشانهٔ ابهام یا چندخوانشی <span class="tag">قطعی</span></h2>
+
+<p>کادری که فقط از دو خط عمودی در دو طرف یک عبارت، متن یا بولت ساخته شده و شبیه علامت قدر مطلق است:</p>
+<p class="ex"><span class="quran"><span class="boxed underline-notsure">عبارت یا بولت</span></span></p>
+<p>مشخصاً نشانهٔ <b>ابهام یا امکان چند نوع خوانش و برداشت</b> است: جایی که در فهم یا تفسیر عبارت ابهام باشد، عبارت را بتوان به بیش از یک شکل خواند، یا ارتباط و انتساب یک عبارت یا بولت به بخش‌های مختلف قطعی نباشد و چند احتمال وجود داشته باشد.</p>
+
+<h3>با کادرهای برجسته‌سازی اشتباه نشود <span class="tag">اصل مهم</span></h3>
+<p>کادرهای معمولی ممکن است برای برجسته‌سازی یا برای نشان دادن ارتباط باشند؛ این کادر نشانهٔ <b>عدم قطعیت</b> است و به خانوادهٔ برجسته‌سازی تعلق ندارد.</p>
+<p class="ex"><span class="lbl">بقره ۳۶ — قید «إِلَىٰ حِينٍ» داخل علامت ابهام، و خود آن هم درون یک مورد خط‌چین</span>
+<span class="quran">وَلَكُمْ فِي الْأَرْضِ <span class="boxed underline-blackdashed">مُسْتَقَرٌّ</span> وَ<span class="boxed underline-blackdashed">مَتَاعٌ <span class="boxed underline-notsure">إِلَىٰ حِينٍ</span></span><sup>۳۶</sup></span></p>
+<p class="ex"><span class="lbl">رعد ۲۸ — جمله‌ای که خوانش دیگری هم ممکن است</span>
+<span class="quran"><span class="boxed underline-black-2">آمَنُوا</span> وَ<span class="boxed underline-black-2">تَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللّٰهِ</span> ۗ <span class="boxed underline-notsure">أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ</span><sup>۲۸</sup></span></p>
+<p class="ex"><span class="lbl">بقره ۶۸ — ابهام در انتساب دستور</span>
+<span class="quran"><span class="boxed underline-notsure">فَافْعَلُوا مَا تُؤْمَرُونَ</span></span></p>
+
+<h2>۸. فهرست عمودی، فاصله‌ها و عرض بخش‌ها</h2>
+
+<h3>فهرست عمودی با خط‌تیره <span class="tag">قطعی</span></h3>
+<p>به‌جای نشان دادن فهرست با زیرخط، موارد را زیر هم می‌چینیم و پیش هر مورد یک خط‌تیره می‌گذاریم؛ این خط‌تیره‌ها کوتاه، متوسط و بلندند.</p>
+<p class="ex"><span class="lbl">شمس ۹ و ۱۰ — دو موردِ متقابل، زیر هم، با خط‌تیره</span>
+<span class="quran"><span class="b2">—</span> <span class="boxed underline-solidgreen">قَدْ أَفْلَحَ مَن زَكَّاهَا</span><sup>۹</sup><br><span class="b2">—</span> وَ<span class="boxed underline-solidred">قَدْ خَابَ مَن دَسَّاهَا</span><sup>۱۰</sup></span></p>
+<p class="ex"><span class="lbl">مدثر ۳۲ و ۳۳ / قیامت ۷ — خط‌تیرهٔ کوتاه‌تر با قلم Symbol</span>
+<span class="quran"><span class="bS">–</span> وَالْقَمَرِ<sup>۳۲</sup><br><span class="bS">–</span> وَاللَّيْلِ إِذْ أَدْبَرَ<sup>۳۳</sup><br><span class="bS">–</span> بَرِقَ الْبَصَرُ<sup>۷</sup></span></p>
+
+<h3>فاصلهٔ خطوط و بندها، ابزار نمایش ارتباط <span class="tag soft">معمول</span></h3>
+<p>نزدیک یا چسبیدن بندها می‌تواند نشانهٔ ارتباط نزدیک‌تر باشد و فاصلهٔ بیشتر برای تفکیک بخش‌ها؛ اما صرفاً از روی فاصله نوع مشخصی از رابطه را نتیجه نگیرید.</p>
+<p class="ex"><span class="lbl">بقره ۱۱ و ۱۳ — دو بند چسبیده که یک گفت‌وگو را ادامه می‌دهند</span>
+<span class="quran"><span class="b">o</span> قَالُوا <speech open red></speech>إِنَّمَا نَحْنُ مُصْلِحُونَ<speech close red></speech><sup>۱۱</sup><br>أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ وَلَـٰكِن لَّا يَعْلَمُونَ<sup>۱۳</sup></span></p>
+
+<h3>تورفتگی، تراز، فاصله و عرض: چهار ابزار جدا <span class="tag soft">معمول</span></h3>
+<p>تورفتگی‌ها، تغییر عرض بخش‌ها و جابه‌جایی موقعیت برای نشان دادن ارتباط‌های متنی‌اند. تورفتگی ۱٫۵ سانت یکی از کاربردهای روشن تورفتگی است (بخش ۵)، ولی همهٔ تورفتگی‌ها همان کاربرد را ندارند. معنای هر اندازهٔ تورفتگی یا هر عرض ستون را مستقل تعریف نکنید و این چهار مفهوم را از هم تفکیک نگه دارید.</p>
+<p class="ex"><span class="lbl">طور ۳۶ — پرسش‌های «أَمْ» در بلوک باریکِ تودرتو، هر کدام در جای خود</span>
+<span class="quran"><span class="boxed underline-gradient">أَمْ </span>يَقُولُونَ <speech open red></speech>تَقَوَّلَهُ<speech close red></speech></span></p>
+
+<h2>۹. تکرارها و ساختارهای متناظر <span class="tag">قطعی</span></h2>
+
+<h3>عبارت تکراری در جای مستقل و زیر هم</h3>
+<p class="ex"><span class="lbl">الرحمن — یک عبارت ۳۱ بار، هر بار در بند مستقل خودش</span>
+<span class="quran" style="display:block;text-align:left">فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ<sup>۱۳</sup></span>
+<span class="quran" style="display:block;text-align:left">فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ<sup>۱۶</sup></span></p>
+<p class="ex"><span class="lbl">قمر — «فَهَلْ مِن مُّدَّكِرٍ» ۶ بار و «فَكَيْفَ كَانَ عَذَابِي وَنُذُرِ» ۴ بار</span>
+<span class="quran">وَلَقَد تَّرَكْنَاهَا آيَةً <span class="boxed underline-solidblue">فَهَلْ مِن مُّدَّكِرٍ</span><sup>۱۵</sup></span></p>
+
+<h3>یک ساختار در دو حالت</h3>
+<p>اگر برای ذکر احوال اهل بهشت ساختاری به کار رفته و همان ساختار برای اهل جهنم هم آمده باشد، همان قالب در دو حالت نمایش داده می‌شود تا تناظرشان آشکار شود.</p>
+<p class="ex"><span class="lbl">سبأ — بلوک سبز خط‌چین (۲۲) در برابر بلوک قرمز خط‌چین (۳۱)، با یک قالب</span>
+<span class="quran"><span class="blk grn dash"><span class="vl"></span><span class="dm t"></span><span class="dm b2"></span>وَلَقَدْ آتَيْنَا دَاوُودَ مِنَّا فَضْلًا<sup>۲۲</sup></span>
+<span class="blk red dash"><span class="vl"></span><span class="dm t"></span><span class="dm b2"></span>اعْمَلُوا مِن عَمَلٍ صَالِحًا<sup>۳۱</sup></span></span></p>
+
+<h2>۱۰. رنگ آبی <span class="tag soft">قاعدهٔ معمول، نه مطلق</span></h2>
+
+<p>نشانه‌های آبی معمولاً به موضوعی مرتبط با آسمان یا امور آسمانی اشاره دارند — سخن یا اشاره‌ای دربارهٔ خدا، فرشتگان، یا موضوع‌های آسمانی. هنگام دیدن نشانهٔ آبی، محتوای عبارت را هم در نظر بگیرید.</p>
+<p class="ex"><span class="lbl">قمر ۱۵ و مطففین ۳۵ — زیرخط آبی؛ هود ۳ — رنگ متن آبی</span>
+<span class="quran">وَلَقَد تَّرَكْنَاهَا آيَةً <span class="boxed underline-solidblue">فَهَلْ مِن مُّدَّكِرٍ</span><sup>۱۵</sup> — <span class="highlight12">اسْتَغْفِرُوا رَبَّكُمْ</span></span></p>
+
+<h3>مواردی که با این قاعده سازگار نیستند <span class="tag need">گزارش</span></h3>
+<p class="ex"><span class="lbl">نحل ۷۵ — تمثیل‌های مذموم با خط‌چین آبی، و زیرخط‌های تودرتو</span>
+<span class="quran">ضَرَبَ اللّٰهُ مَثَلًا <span class="boxed underline-blue-far">عَبْدًا مَّمْلُوكًا <span class="boxed underline-blue">لَّا يَقْدِرُ عَلَىٰ شَيْءٍ</span></span> وَ<span class="boxed underline-solidblue-far">مَن رَّزَقْنَاهُ مِنَّا رِزْقًا حَسَنًا فَهُوَ يُنفِقُ مِنْهُ <span class="boxed underline-black-3">سِرًّا</span> وَ<span class="boxed underline-black-3">جَهْرًا</span></span><sup>۷۵</sup></span></p>
+<p>همچنین بخش بزرگی از آبی روی «أَهْلَ الْكِتَابِ / أُوتُوا الْكِتَابَ» (آل‌عمران)، «أَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ» (بقره ۴۳ و ۱۱۰)، «جَاهَدَ» (عنکبوت) و «أُمَّةٌ يَهْدُونَ بِالْحَقِّ وَبِهِ يَعْدِلُونَ» (اعراف ۱۵۹ و ۱۸۱) نشسته است؛ و هیچ صفحه‌ای آبی روی خودِ واژهٔ «فرشتگان» یا «آسمان‌ها» ندارد.</p>
+
+<h2>۱۱. مواردی که هنوز توضیح معنایی ندارند</h2>
+<div class="pending">
+<ul>
+<li>نوار تیتر سوره و سطر جدا و وسط‌چین آغازین</li>
+<li>شمارهٔ بالاسری آیه</li>
+<li>بولت‌هایی که سفید روی زمینهٔ سفید رندر می‌شوند و در صفحه دیده نمی‌شوند (آل‌عمران ۳۷، ۳۸، ۴۲، ۴۵، ۵۲)</li>
+<li>نردبان طول و تیرگی تیک‌های حاشیه (زمر ۲۱ تا ۳۲)</li>
+<li>رنگ لنگه‌های الماسی (سیاه، خاکستری‌ها، سبز، قرمز، آبی، بنفش، سرمه‌ای)</li>
+<li>شکل‌های بولت فراتر از پُر/توخالی/نیمه‌پُر (پیکان، ستاره، ضربدر، متوازی‌الاضلاع، دوشکل، شکل داخل قاب نقطه‌چین)</li>
+<li>خط افقی تمام‌عرض جداکننده (ق ۱ و ۲، ق ۳۷ و ۳۹، مدثر ۳۸، انسان ۷ و ۱۱، طارق ۴ و ۱۳) و خط‌های افقی کوتاه درون‌سطری</li>
+<li>فاصله‌های خالی و شکست دستی خط</li>
+<li>نشانهٔ بسیار ریز با قلمی غیر از قلم متن (اسراء، ذاریات، ص)</li>
+</ul>
+
+<h4>پرسش‌های مشخص</h4>
+<ol class="qs">
+<li>تیک‌های حاشیه در زمر ۲۱ تا ۳۲ طول و تیرگی پله‌ای دارند (۱۹→۱۵→۱۱→۸ پیکسل، از خاکستری روشن تا سیاه)؛ این نردبان چه چیزی را می‌رساند؟</li>
+<li>خط افقی تمام‌عرض در ق، مدثر، انسان و طارق جداکنندهٔ بخش است یا نشانگر ارتباط؟</li>
+<li>رنگ لنگه‌های الماسی معنا دارد یا فقط تفکیک بصری است؟</li>
+<li>دامنهٔ آبی: آیا «اهل کتاب»، نماز و زکات، استغفار، جهاد و تمثیل‌های نحل ۷۵ و ۷۶ داخل قاعده می‌شوند یا استثنا هستند؟</li>
+<li>بولت‌های سفیدِ آل‌عمران عمدی‌اند یا خطای نمایش؟</li>
+<li>تراز چپِ عبارت تکراری الرحمن (۳۱ بار) همان ابزار بند ۹ است یا کاربرد جداگانه دارد؟</li>
+</ol>
+</div>
+
+<h2>۱۲. ناهمگونی‌های شناخته‌شده (خطا، نه نشانه)</h2>
+<div class="pending">
+<ul>
+<li><span class="tag err">خطای شناخته‌شده</span> اندازهٔ گیومه‌ها باید ثابت باشد؛ در صفحه‌ها بعضی فایل‌ها ۸mm و بعضی ۱۰mm دارند. در این راهنما همهٔ نمونه‌ها با اندازهٔ ثابت ۸mm نمایش داده شده‌اند.</li>
+<li><span class="tag err">خطای شناخته‌شده</span> در سورهٔ محمد (آیات ۲ تا ۳۸) شمارهٔ آیات با <b>نویسه‌های دیگری</b> نوشته شده است: ارقام عربی-هندی (U+0660) در جای ارقام فارسی (U+06F0) که در بقیهٔ صفحه‌ها به کار رفته است.
+  <p class="why">این تفاوت در <b>ظاهر دیده نمی‌شود</b>: در قلم خودِ صفحه‌ها دو مجموعه رقم پیکسل‌به‌پیکسل یکسان رندر می‌شوند. اثرش در لایهٔ متن است، نه تصویر — جست‌وجو در صفحه یا کپی‌کردنِ شمارهٔ آیه با ارقام معمولی نتیجه نمی‌دهد، و اگر روزی قلم قرآن در دسترس نباشد و مرورگر به قلم جایگزین برود، شکل این شماره‌ها از بقیهٔ صفحه‌ها جدا می‌افتد.</p></li>
+</ul>
+</div>
+
+<footer>
+  <p>هر نمونه با همان عنصر و کلاسِ صفحهٔ اصلی ساخته شده است: متن با قلم <b>KFGQPC Uthman Taha Naskh</b> و اندازهٔ ۴٫۵mm، گیومه با عنصر <b>speech</b> و اندازهٔ ثابت ۸mm، بولت‌ها با قلم‌های نمادین و اندازه‌های واقعی‌شان، و خطوط عمودی با ساختار <b>vertical-line + diamond-marker</b>. موارد بی‌معنا در بخش ۱۱ و ناهمگونی‌ها در بخش ۱۲ جدا نگه داشته شده‌اند.</p>
+</footer>
+
+</div>
+</body>
+</html>
